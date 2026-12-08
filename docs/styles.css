@@ -838,3 +838,18 @@ button:focus-visible {
   border-radius: 4px;
   display: block;
 }
+
+/* The cat is a black sprite: give it a light backing on dark backgrounds. */
+body.dark-mode .nav-gif img,
+body.psx-dark .nav-gif img {
+  background: #ececf1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #ececf1;
+}
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode):not(.psx-light) .nav-gif img {
+    background: #ececf1;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #ececf1;
+  }
+}
