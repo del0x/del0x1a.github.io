@@ -9,12 +9,13 @@
 <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 </head>
 <body>
   <header>
     <div class="header-container" id="nav-container">
       <nav class="header-nav">
+  <a class="site-mark" href="/index">~/del</a>
   <span class="nav-gif">
     <img src="/images/cat-roll-frame20.png"
          id="nav-gif"
@@ -58,13 +59,11 @@
     
 <main>
 
-  <!-- Main intro panel -->
-  <article class="panel">
-    <h2>~/del</h2>
-    <p>Hi, I'm Del.</p>
-    <p>
-      I write about whatever interests me at the moment.
-    </p>
+  <section class="home-intro">
+    <div class="margin-label"><span>01 / Personal</span>A small corner<br>of the internet</div>
+    <div>
+    <h1>Hi, I'm Del.</h1>
+    <p class="intro-copy">I write about whatever interests me at the moment.</p>
 
     <!-- Social Links -->
     <div class="social-links">
@@ -74,10 +73,13 @@
       <a href="http://del0x.itch.io/" class="social-link itch">Itch</a>
       <a href="https://cloud.umami.is/share/bDAyCOdEZFK7FZsH" class="social-link umami">Analytics</a>
     </div>
-  </article>
+    </div>
+  </section>
 
-  <section class="panel">
-    <h3>LINK ME</h3>
+  <section class="home-section">
+    <div class="margin-label"><span>02 / Elsewhere</span>The personal web</div>
+    <div class="panel">
+    <h3>Link me</h3>
     <p>Feel free to use my button:</p>
 
     <img src="/images/buttons/del-button.gif" alt="My button">
@@ -85,15 +87,17 @@
     <pre><code>&lt;a href="https://qube.foo"&gt;
   &lt;img src="https://your-site.com/images/buttons/del-button.gif"&gt;
 &lt;/a&gt;</code></pre>
+    </div>
   </section>
 
-  <section class="panel">
-    <h3>Webring</h3>
+  <section class="home-section">
+    <div class="margin-label"><span>03 / Connected</span>Webring</div>
+    <div>
       <!-- <script defer src="https://softmachine.dev/webring/linuxring/ring.js" data-icon="tux"></script> -->
       <a href="" target="_blank">
         <img src="/images/buttons/working.gif" alt="128">
       </a>
-
+    </div>
   </section>
 
 
@@ -101,7 +105,8 @@
 
     <footer class="status-footer">
   <!-- 🧃 Button Wall -->
-  <div class="button-wall">
+  <details class="button-wall">
+    <summary>Buttons from the personal web</summary>
     <div class="buttons-grid">
       <a href="/">
         <img src="/images/buttons/poweredbyfedora.gif" alt="fedora">
@@ -137,7 +142,7 @@
         <img src="/images/buttons/firefoxget.gif" alt="firefox">
       </a>
     </div>
-  </div>
+  </details>
   <div class="footer-container">
     <div class="theme-switcher">
   <button id="theme-toggle" aria-label="Toggle theme">
