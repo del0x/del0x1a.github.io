@@ -6,17 +6,16 @@
   <meta name="robots" content="noindex, nofollow">
   <title>~/del</title>
   <link rel="icon" type="image/x-icon" href="/images/coffee.png">
-<link rel="stylesheet" href="styles.css?v=zine-1">
+<link rel="stylesheet" href="styles.css?v=orbit-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=VT323&display=swap" rel="stylesheet">
 </head>
 <body>
   <header>
     <div class="header-container" id="nav-container">
-      <div class="masthead">
-  <a class="site-mark" href="/index">DEL</a>
-  <span class="masthead-sub">notes, xeroxed &amp; stapled</span>
+      <div class="topbar">
+  <a class="site-mark" href="/index">del</a>
   <span class="nav-gif">
     <img src="/images/cat-roll-frame20.png"
          id="nav-gif"
@@ -32,34 +31,42 @@
   
     <a href="/index"
        class="active">
-      Me
+      <span class="nav-num">01</span>
+      <span class="nav-label">Me</span>
     </a>
   
     <a href="/notes/index"
        class="">
-      Notes
+      <span class="nav-num">02</span>
+      <span class="nav-label">Notes</span>
     </a>
   
     <a href="/birb"
        class="">
-      ???
+      <span class="nav-num">03</span>
+      <span class="nav-label">???</span>
     </a>
   
     <a href="/clock"
        class="">
-      Clock
+      <span class="nav-num">04</span>
+      <span class="nav-label">Clock</span>
     </a>
   
 </nav>
     </div>
   </header>
     
-<main class="zine-home">
-  <section class="cover">
-    <div class="cover-copy">
-      <h1>Hi, I'm Del.</h1>
-      <p>I write about whatever interests me at the moment.</p>
-      <div class="social-links">
+<main class="home">
+  <section class="hero">
+    <figure class="solar-hero">
+      <canvas id="solar" width="220" height="124" role="img" aria-label="A slowly rotating, dithered solar system"></canvas>
+      <figcaption>Fig. 1 &mdash; everything moves, slowly</figcaption>
+    </figure>
+    <div class="hero-copy">
+      <p class="eyebrow">Notes from a small planet</p>
+      <h1><span class="h-name">Hi, I'm Del.</span> <span class="h-dim">I write about whatever</span> <span class="h-accent">interests me at the moment</span>.</h1>
+      <div class="hero-links">
         <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
         <a href="https://delx.cc">Portfolio</a>
         <a href="mailto:you@example.com">Email</a>
@@ -67,40 +74,42 @@
         <a href="https://cloud.umami.is/share/bDAyCOdEZFK7FZsH">Analytics</a>
       </div>
       <div class="webring">
-        <span class="scribble">webring</span>
+        <span class="label">Webring</span>
         <img src="/images/buttons/working.gif" alt="Webring under construction">
       </div>
     </div>
-    <figure class="solar-frame">
-      <canvas id="solar" width="220" height="124" role="img" aria-label="A slowly rotating, dithered solar system"></canvas>
-      <figcaption class="solar-caption">everything moves, slowly.</figcaption>
-    </figure>
   </section>
 
   <section class="latest">
-    <h2 class="stamp">Latest notes</h2>
-    <div class="slips">
+    <h2 class="section-label">Latest notes</h2>
+    <div class="note-rows">
       
       <article class="blog-entry">
+        <span class="row-num">01</span>
         <p class="post-date">2026-04-04</p>
         <h3><a href="/notes/Looking_closer_at_Whiskey.html">Looking closer at Whiskey</a></h3>
-        <p class="post-tags">#wip #whiskey </p>
+        <p class="post-tags">wip / whiskey</p>
+        <span class="row-arrow" aria-hidden="true">&nearr;</span>
       </article>
       
       <article class="blog-entry">
+        <span class="row-num">02</span>
         <p class="post-date">2026-03-29</p>
         <h3><a href="/notes/Unbricking_the_tada68.html">Unbricking my Tada68</a></h3>
-        <p class="post-tags">#mechanical_keyboards </p>
+        <p class="post-tags">mechanical_keyboards</p>
+        <span class="row-arrow" aria-hidden="true">&nearr;</span>
       </article>
       
       <article class="blog-entry">
+        <span class="row-num">03</span>
         <p class="post-date">2026-01-07</p>
         <h3><a href="/notes/The_Brick_of_Wisdom.html">The Brick of Wisdom</a></h3>
-        <p class="post-tags">#software_engineering #code_complete </p>
+        <p class="post-tags">software_engineering / code_complete</p>
+        <span class="row-arrow" aria-hidden="true">&nearr;</span>
       </article>
       
     </div>
-    <p class="archive-link"><a href="/notes/index">all notes &rarr;</a></p>
+    <p class="archive-link"><a href="/notes/index">All notes &rarr;</a></p>
   </section>
 </main>
 <script src="js/solar.js"></script>

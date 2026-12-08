@@ -11,7 +11,7 @@
   const TILT = 0.38;
   const DEPTH = Math.sqrt(1 - TILT * TILT);
   const TAU = Math.PI * 2;
-  const CLEAR = 0, INK = 1, ACCENT = 2;
+  const CLEAR = 0, INK = 1, ACCENT = 2, COOL = 3, DIM = 4;
 
   const buf = new Uint8Array(W * H);
   const frame = ctx.createImageData(W, H);
@@ -32,8 +32,8 @@
     { rx: 53, r: 2.2, phase: 5.4 },
     { rx: 68, r: 6.0, phase: 1.3, bands: 0.2 },
     { rx: 84, r: 4.4, phase: 3.3, bands: 0.1, ring: true },
-    { rx: 95, r: 3.0, phase: 0.2 },
-    { rx: 104, r: 3.0, phase: 2.0 },
+    { rx: 95, r: 3.0, phase: 0.2, color: COOL },
+    { rx: 104, r: 3.0, phase: 2.0, color: COOL },
   ].map(p => ({ ...p, period: 36 * Math.pow(p.rx / 24, 1.5) }));
 
   let seed = 7;
@@ -123,12 +123,12 @@
   function paintScene(t) {
     buf.fill(CLEAR);
     for (const star of STARS) {
-      if ((star.k + Math.floor(t / 3)) % 5 !== 0) put(star.x, star.y, INK);
+      if ((star.k + Math.floor(t / 3)) % 5 !== 0) put(star.x, star.y, star.k % 2 ? INK : DIM);
     }
     for (const p of PLANETS) {
       for (let s = 0; s < 1440; s += 4) {
         const a = (s / 1440) * TAU;
-        put(CX + p.rx * Math.cos(a), CY + p.rx * TILT * Math.sin(a), INK);
+        put(CX + p.rx * Math.cos(a), CY + p.rx * TILT * Math.sin(a), DIM);
       }
     }
     const angleOf = p => p.phase + (TAU * t) / p.period;
@@ -148,8 +148,7 @@
     return [d[0], d[1], d[2]];
   }
 
-  let ink = [0, 0, 0];
-  let accent = [255, 74, 28];
+  let palette = [null, [0, 0, 0], [255, 74, 28], [80, 110, 255], [120, 120, 120]];
   let t = 20;
 
   function render() {
@@ -161,7 +160,7 @@
       if (color === CLEAR) {
         data[o + 3] = 0;
       } else {
-        const rgb = color === INK ? ink : accent;
+        const rgb = palette[color];
         data[o] = rgb[0];
         data[o + 1] = rgb[1];
         data[o + 2] = rgb[2];
@@ -172,8 +171,7 @@
   }
 
   function refreshTheme() {
-    ink = readColor('--ink');
-    accent = readColor('--accent');
+    palette = [null, readColor('--ink'), readColor('--accent'), readColor('--cool'), readColor('--dim')];
     render();
   }
 

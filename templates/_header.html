@@ -1,6 +1,5 @@
-<div class="masthead">
-  <a class="site-mark" href="{{ baseurl }}/index">DEL</a>
-  <span class="masthead-sub">notes, xeroxed &amp; stapled</span>
+<div class="topbar">
+  <a class="site-mark" href="{{ baseurl }}/index">del</a>
   <span class="nav-gif">
     <img src="{{ baseurl }}/images/cat-roll-frame20.png"
          id="nav-gif"
@@ -21,7 +20,8 @@
   {% for link in nav_links %}
     <a href="{{ link.href }}"
        class="{% if current_page == link.href %}active{% endif %}">
-      {{ link.text }}
+      <span class="nav-num">{{ '%02d'|format(loop.index) }}</span>
+      <span class="nav-label">{{ link.text }}</span>
     </a>
   {% endfor %}
 </nav>

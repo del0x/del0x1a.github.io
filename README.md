@@ -15,13 +15,14 @@ Github pages blog with a minimal static site generator.
 4.  Develop locally with aut updates `make dev`
 
 ## [ DESIGNS ]
-The live site uses the photocopied-zine design. Earlier designs are kept as branches:
+The live site uses an omp.sh-inspired dark design with a dithered solar system. Earlier designs are kept as branches:
 
 | Branch | Design |
 |---|---|
 | `design/original` | Parchment, bronze and forest green, with PSX themes |
 | `design/editorial` | Minimalist Japanese editorial: off-white, ink, vermilion |
 | `design/windows-weblog` | Early-2000s weblog with Windows-style beveled windows |
+| `design/zine` | Photocopied zine: paper, black ink, orange spot colour, taped slips |
 
 Try one with `git switch design/<name>`, then `make build` and `make serve`. To publish one, merge or reset `main` to that branch and push; GitHub Pages serves `docs/`.
 

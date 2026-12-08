@@ -1,11 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
-<main class="zine-home">
-  <section class="cover">
-    <div class="cover-copy">
-      <h1>Hi, I'm Del.</h1>
-      <p>I write about whatever interests me at the moment.</p>
-      <div class="social-links">
+<main class="home">
+  <section class="hero">
+    <figure class="solar-hero">
+      <canvas id="solar" width="220" height="124" role="img" aria-label="A slowly rotating, dithered solar system"></canvas>
+      <figcaption>Fig. 1 &mdash; everything moves, slowly</figcaption>
+    </figure>
+    <div class="hero-copy">
+      <p class="eyebrow">Notes from a small planet</p>
+      <h1><span class="h-name">Hi, I'm Del.</span> <span class="h-dim">I write about whatever</span> <span class="h-accent">interests me at the moment</span>.</h1>
+      <div class="hero-links">
         <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
         <a href="https://delx.cc">Portfolio</a>
         <a href="mailto:you@example.com">Email</a>
@@ -13,30 +17,28 @@
         <a href="https://cloud.umami.is/share/bDAyCOdEZFK7FZsH">Analytics</a>
       </div>
       <div class="webring">
-        <span class="scribble">webring</span>
+        <span class="label">Webring</span>
         <img src="/images/buttons/working.gif" alt="Webring under construction">
       </div>
     </div>
-    <figure class="solar-frame">
-      <canvas id="solar" width="220" height="124" role="img" aria-label="A slowly rotating, dithered solar system"></canvas>
-      <figcaption class="solar-caption">everything moves, slowly.</figcaption>
-    </figure>
   </section>
 
   <section class="latest">
-    <h2 class="stamp">Latest notes</h2>
-    <div class="slips">
+    <h2 class="section-label">Latest notes</h2>
+    <div class="note-rows">
       {% for entry in recent_notes %}
       <article class="blog-entry">
+        <span class="row-num">{{ '%02d'|format(loop.index) }}</span>
         <p class="post-date">{{ entry.date_str }}</p>
         <h3><a href="/{{ entry.url }}">{{ entry.title.replace("_", " ") }}</a></h3>
-        <p class="post-tags">{% for tag in entry.tags %}#{{ tag }} {% endfor %}</p>
+        <p class="post-tags">{{ entry.tags | join(" / ") }}</p>
+        <span class="row-arrow" aria-hidden="true">&nearr;</span>
       </article>
       {% else %}
       <p>No entries yet. Check back soon.</p>
       {% endfor %}
     </div>
-    <p class="archive-link"><a href="/notes/index">all notes &rarr;</a></p>
+    <p class="archive-link"><a href="/notes/index">All notes &rarr;</a></p>
   </section>
 </main>
 <script src="js/solar.js"></script>
