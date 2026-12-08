@@ -176,7 +176,7 @@
   }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isPaused = () => reducedMotion || sessionStorage.getItem('gifPaused') === 'true';
+  const isPaused = () => reducedMotion || sessionStorage.getItem('motionPaused') === 'true';
   const FRAME_MS = 1000 / 12;
   let visible = true;
   let last = performance.now();

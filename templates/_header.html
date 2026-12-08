@@ -1,13 +1,8 @@
 <div class="topbar">
   <a class="site-mark" href="{{ baseurl }}/index">del</a>
-  <span class="nav-gif">
-    <img src="{{ baseurl }}/images/cat-roll-frame20.png"
-         id="nav-gif"
-         alt="Pixel Art GIF"
-         width="36"
-         height="36"
-         style="cursor:pointer;">
-  </span>
+  <button class="sun-mark" type="button" aria-label="Pause or resume animation" aria-pressed="false">
+    <canvas id="sun-mark" width="24" height="24" aria-hidden="true"></canvas>
+  </button>
 </div>
 <nav class="header-nav" aria-label="Main navigation">
   {% set nav_links = [

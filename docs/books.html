@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>~/del</title>
-  <link rel="icon" type="image/x-icon" href="/images/coffee.png">
-<link rel="stylesheet" href="styles.css?v=orbit-1">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="stylesheet" href="styles.css?v=sun-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=VT323&display=swap" rel="stylesheet">
@@ -16,14 +16,9 @@
     <div class="header-container" id="nav-container">
       <div class="topbar">
   <a class="site-mark" href="/index">del</a>
-  <span class="nav-gif">
-    <img src="/images/cat-roll-frame20.png"
-         id="nav-gif"
-         alt="Pixel Art GIF"
-         width="36"
-         height="36"
-         style="cursor:pointer;">
-  </span>
+  <button class="sun-mark" type="button" aria-label="Pause or resume animation" aria-pressed="false">
+    <canvas id="sun-mark" width="24" height="24" aria-hidden="true"></canvas>
+  </button>
 </div>
 <nav class="header-nav" aria-label="Main navigation">
   
@@ -129,9 +124,9 @@
     </div>
   </div>
 </footer>
-  <script src="js/curr_act.js"></script>
-  <script src="js/theme_toggle.js"></script>
+  <script src="js/curr_act.js?v=sun-1"></script>
+  <script src="js/theme_toggle.js?v=sun-1"></script>
+  <script src="js/sun_mark.js?v=sun-1"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="3191ee62-7777-4372-bb11-a3045a55c24a"></script>
-  <!-- <script src="js/pause_gif.js"></script> -->
 </body>
 </html>

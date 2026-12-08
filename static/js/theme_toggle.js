@@ -2,15 +2,6 @@ const toggleBtn = document.getElementById('theme-toggle');
 const body = document.body;
 const themes = ['light', 'dark', 'auto', 'psx-light', 'psx-dark'];
 
-// --- Cat GIF Setup ---
-const gifs = document.querySelectorAll(".nav-gif img");
-const basePath = window.location.pathname.includes("/notes/") ? "../images/" : "images/";
-const assets = {
-    anim: basePath + "cat-roll.gif",
-    still: basePath + "cat-roll-frame20.png"
-};
-let isGifPaused = sessionStorage.getItem("gifPaused") === "true";
-
 // Initialize Theme State
 let savedTheme = localStorage.getItem('theme') || 'auto';
 let currentIndex = themes.indexOf(savedTheme);
@@ -18,12 +9,6 @@ let currentIndex = themes.indexOf(savedTheme);
 if (currentIndex === -1) currentIndex = 2; 
 
 // --- Core Update Functions ---
-
-function updateGifDisplay() {
-    gifs.forEach(gif => {
-        gif.src = isGifPaused ? assets.still : assets.anim;
-    });
-}
 
 function updateTheme(theme) {
     // 1. Remove all mode classes
@@ -48,20 +33,10 @@ function updateTheme(theme) {
 // --- Initialization & Event Listeners ---
 
 // Set initial state on load
-updateGifDisplay();
 updateTheme(themes[currentIndex]);
 
 // Cycle through themes on click
 toggleBtn.addEventListener('click', () => {
     currentIndex = (currentIndex + 1) % themes.length;
     updateTheme(themes[currentIndex]);
-});
-
-// Handle GIF pause/play clicks
-gifs.forEach(gif => {
-    gif.addEventListener("click", () => {
-        isGifPaused = !isGifPaused;
-        sessionStorage.setItem("gifPaused", isGifPaused.toString());
-        updateGifDisplay();
-    });
 });
