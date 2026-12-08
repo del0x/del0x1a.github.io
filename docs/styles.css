@@ -110,3 +110,18 @@ figcaption { font-size: 12px; color: var(--text-accent); }
   main { width: 100%; padding: 0; }
   main > article { max-width: none; }
 }
+
+/* The cat is a black sprite: give it a light backing on dark backgrounds. */
+body.dark-mode .nav-gif img,
+body.psx-dark .nav-gif img {
+  background: #ececf1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #ececf1;
+}
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode):not(.psx-light) .nav-gif img {
+    background: #ececf1;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #ececf1;
+  }
+}
