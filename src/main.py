@@ -141,7 +141,7 @@ def build():
 
     # Render landing page
     template = site.get_template("index.html")
-    (OUTPUT_DIR / "index.html").write_text(template.render(baseurl="", current_page="/index"), encoding="utf-8")
+    (OUTPUT_DIR / "index.html").write_text(template.render(baseurl="", current_page="/index", recent_notes=notes[:5]), encoding="utf-8")
 
     template = site.get_template("books.html")
     (OUTPUT_DIR / "books.html").write_text(template.render(baseurl="", current_page="/books"), encoding="utf-8")

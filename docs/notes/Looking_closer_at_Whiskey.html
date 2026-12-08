@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>~/del</title>
   <link rel="icon" type="image/x-icon" href="/images/coffee.png">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=weblog-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
@@ -14,8 +14,8 @@
 <body>
   <header>
     <div class="header-container" id="nav-container">
-      <nav class="header-nav">
-  <a class="site-mark" href="/index">~/del</a>
+      <div class="site-titlebar">
+  <a class="site-mark" href="/index">del's weblog</a>
   <span class="nav-gif">
     <img src="/images/cat-roll-frame20.png"
          id="nav-gif"
@@ -24,6 +24,8 @@
          height="36"
          style="cursor:pointer;">
   </span>
+</div>
+<nav class="header-nav" aria-label="Main navigation">
 
   
 
@@ -36,11 +38,6 @@
     <a href="/notes/index"
        class="active">
       Notes
-    </a>
-  
-    <a href="/books"
-       class="">
-      Books
     </a>
   
     <a href="/birb"
@@ -93,7 +90,7 @@ I ended up jumping straight into it without researching and getting a better und
 
     <footer class="status-footer">
   <!-- 🧃 Button Wall -->
-  <details class="button-wall">
+  <details class="button-wall" open>
     <summary>Buttons from the personal web</summary>
     <div class="buttons-grid">
       <a href="/">

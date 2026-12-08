@@ -1,48 +1,43 @@
 {% extends "base.html" %}
 {% block content %}
-<main>
-
-  <section class="home-intro">
-    <div class="margin-label"><span>01 / Personal</span>A small corner<br>of the internet</div>
-    <div>
-    <h1>Hi, I'm Del.</h1>
-    <p class="intro-copy">I write about whatever interests me at the moment.</p>
-
-    <!-- Social Links -->
-    <div class="social-links">
-      <a href="https://github.com" class="social-link github" target="_blank">GitHub</a>
-      <a href="https://delx.cc" class="social-link portfolio">Portfolio</a>
-      <a href="mailto:you@example.com" class="social-link email">Email</a>
-      <a href="http://del0x.itch.io/" class="social-link itch">Itch</a>
-      <a href="https://cloud.umami.is/share/bDAyCOdEZFK7FZsH" class="social-link umami">Analytics</a>
-    </div>
-    </div>
-  </section>
-
-  <section class="home-section">
-    <div class="margin-label"><span>02 / Elsewhere</span>The personal web</div>
-    <div class="panel">
-    <h3>Link me</h3>
-    <p>Feel free to use my button:</p>
-
-    <img src="/images/buttons/del-button.gif" alt="My button">
-
-    <pre><code>&lt;a href="https://qube.foo"&gt;
-  &lt;img src="https://your-site.com/images/buttons/del-button.gif"&gt;
-&lt;/a&gt;</code></pre>
-    </div>
-  </section>
-
-  <section class="home-section">
-    <div class="margin-label"><span>03 / Connected</span>Webring</div>
-    <div>
-      <!-- <script defer src="https://softmachine.dev/webring/linuxring/ring.js" data-icon="tux"></script> -->
-      <a href="" target="_blank">
-        <img src="/images/buttons/working.gif" alt="128">
-      </a>
+<main class="blog-layout">
+  <aside class="blog-sidebar">
+    <section class="window">
+      <h2 class="window-title">About me</h2>
+      <div class="window-body">
+        <h1>Hi, I'm Del.</h1>
+        <p>I write about whatever interests me at the moment.</p>
+        <div class="social-links">
+          <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://delx.cc">Portfolio</a>
+          <a href="mailto:you@example.com">Email</a>
+          <a href="http://del0x.itch.io/">Itch</a>
+          <a href="https://cloud.umami.is/share/bDAyCOdEZFK7FZsH">Analytics</a>
+        </div>
+      </div>
+    </section>
+    <section class="window">
+      <h2 class="window-title">Webring</h2>
+      <div class="window-body">
+        <img src="/images/buttons/working.gif" alt="Webring under construction">
+      </div>
+    </section>
+  </aside>
+  <section class="window blog-posts">
+    <h2 class="window-title">Notes from my corner of the web</h2>
+    <div class="window-body">
+      {% for entry in recent_notes %}
+      <article class="blog-entry">
+        <p class="post-date">{{ entry.date_str }}</p>
+        <h3><a href="/{{ entry.url }}">{{ entry.title.replace("_", " ") }}</a></h3>
+        <p class="post-tags">{{ entry.tags | join(" · ") }}</p>
+        <a class="read-entry" href="/{{ entry.url }}">Read entry &raquo;</a>
+      </article>
+      {% else %}
+      <p>No entries yet. Check back soon.</p>
+      {% endfor %}
+      <p class="archive-link"><a href="/notes/index">View all notes &raquo;</a></p>
     </div>
   </section>
-
-
 </main>
 {% endblock %}

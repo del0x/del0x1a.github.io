@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>~/del</title>
   <link rel="icon" type="image/x-icon" href="/images/coffee.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=weblog-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
@@ -14,8 +14,8 @@
 <body>
   <header>
     <div class="header-container" id="nav-container">
-      <nav class="header-nav">
-  <a class="site-mark" href="/index">~/del</a>
+      <div class="site-titlebar">
+  <a class="site-mark" href="/index">del's weblog</a>
   <span class="nav-gif">
     <img src="/images/cat-roll-frame20.png"
          id="nav-gif"
@@ -24,6 +24,8 @@
          height="36"
          style="cursor:pointer;">
   </span>
+</div>
+<nav class="header-nav" aria-label="Main navigation">
 
   
 
@@ -36,11 +38,6 @@
     <a href="/notes/index"
        class="">
       Notes
-    </a>
-  
-    <a href="/books"
-       class="">
-      Books
     </a>
   
     <a href="/birb"
@@ -57,55 +54,62 @@
     </div>
   </header>
     
-<main>
-
-  <section class="home-intro">
-    <div class="margin-label"><span>01 / Personal</span>A small corner<br>of the internet</div>
-    <div>
-    <h1>Hi, I'm Del.</h1>
-    <p class="intro-copy">I write about whatever interests me at the moment.</p>
-
-    <!-- Social Links -->
-    <div class="social-links">
-      <a href="https://github.com" class="social-link github" target="_blank">GitHub</a>
-      <a href="https://delx.cc" class="social-link portfolio">Portfolio</a>
-      <a href="mailto:you@example.com" class="social-link email">Email</a>
-      <a href="http://del0x.itch.io/" class="social-link itch">Itch</a>
-      <a href="https://cloud.umami.is/share/bDAyCOdEZFK7FZsH" class="social-link umami">Analytics</a>
-    </div>
+<main class="blog-layout">
+  <aside class="blog-sidebar">
+    <section class="window">
+      <h2 class="window-title">About me</h2>
+      <div class="window-body">
+        <h1>Hi, I'm Del.</h1>
+        <p>I write about whatever interests me at the moment.</p>
+        <div class="social-links">
+          <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://delx.cc">Portfolio</a>
+          <a href="mailto:you@example.com">Email</a>
+          <a href="http://del0x.itch.io/">Itch</a>
+          <a href="https://cloud.umami.is/share/bDAyCOdEZFK7FZsH">Analytics</a>
+        </div>
+      </div>
+    </section>
+    <section class="window">
+      <h2 class="window-title">Webring</h2>
+      <div class="window-body">
+        <img src="/images/buttons/working.gif" alt="Webring under construction">
+      </div>
+    </section>
+  </aside>
+  <section class="window blog-posts">
+    <h2 class="window-title">Notes from my corner of the web</h2>
+    <div class="window-body">
+      
+      <article class="blog-entry">
+        <p class="post-date">2026-04-04</p>
+        <h3><a href="/notes/Looking_closer_at_Whiskey.html">Looking closer at Whiskey</a></h3>
+        <p class="post-tags">wip · whiskey</p>
+        <a class="read-entry" href="/notes/Looking_closer_at_Whiskey.html">Read entry &raquo;</a>
+      </article>
+      
+      <article class="blog-entry">
+        <p class="post-date">2026-03-29</p>
+        <h3><a href="/notes/Unbricking_the_tada68.html">Unbricking my Tada68</a></h3>
+        <p class="post-tags">mechanical_keyboards</p>
+        <a class="read-entry" href="/notes/Unbricking_the_tada68.html">Read entry &raquo;</a>
+      </article>
+      
+      <article class="blog-entry">
+        <p class="post-date">2026-01-07</p>
+        <h3><a href="/notes/The_Brick_of_Wisdom.html">The Brick of Wisdom</a></h3>
+        <p class="post-tags">software_engineering · code_complete</p>
+        <a class="read-entry" href="/notes/The_Brick_of_Wisdom.html">Read entry &raquo;</a>
+      </article>
+      
+      <p class="archive-link"><a href="/notes/index">View all notes &raquo;</a></p>
     </div>
   </section>
-
-  <section class="home-section">
-    <div class="margin-label"><span>02 / Elsewhere</span>The personal web</div>
-    <div class="panel">
-    <h3>Link me</h3>
-    <p>Feel free to use my button:</p>
-
-    <img src="/images/buttons/del-button.gif" alt="My button">
-
-    <pre><code>&lt;a href="https://qube.foo"&gt;
-  &lt;img src="https://your-site.com/images/buttons/del-button.gif"&gt;
-&lt;/a&gt;</code></pre>
-    </div>
-  </section>
-
-  <section class="home-section">
-    <div class="margin-label"><span>03 / Connected</span>Webring</div>
-    <div>
-      <!-- <script defer src="https://softmachine.dev/webring/linuxring/ring.js" data-icon="tux"></script> -->
-      <a href="" target="_blank">
-        <img src="/images/buttons/working.gif" alt="128">
-      </a>
-    </div>
-  </section>
-
-
 </main>
 
     <footer class="status-footer">
   <!-- 🧃 Button Wall -->
-  <details class="button-wall">
+  <details class="button-wall" open>
     <summary>Buttons from the personal web</summary>
     <div class="buttons-grid">
       <a href="/">
