@@ -1,5 +1,6 @@
-<div class="site-titlebar">
-  <a class="site-mark" href="{{ baseurl }}/index">del's weblog</a>
+<div class="masthead">
+  <a class="site-mark" href="{{ baseurl }}/index">DEL</a>
+  <span class="masthead-sub">notes, xeroxed &amp; stapled</span>
   <span class="nav-gif">
     <img src="{{ baseurl }}/images/cat-roll-frame20.png"
          id="nav-gif"
@@ -10,13 +11,11 @@
   </span>
 </div>
 <nav class="header-nav" aria-label="Main navigation">
-
   {% set nav_links = [
     {"href": baseurl ~ "/index", "text": "Me"},
     {"href": baseurl ~ "/notes/index", "text": "Notes"},
     {"href": baseurl ~ "/birb", "text": "???"},
     {"href": baseurl ~ "/clock", "text": "Clock"}
-
   ] %}
 
   {% for link in nav_links %}
