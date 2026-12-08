@@ -3,7 +3,7 @@ body {
   color-scheme: light;
   --bg: #f5f4ef; --surface: #ffffff; --ink: #121214; --body: #2a2a2e;
   --muted: #5f5f68; --dim: #b5b5bd; --line: #dcdad2;
-  --accent: #ff4a1c; --highlight: #c23510; --cool: #3f58d8; --on-accent: #121214;
+  --accent: #7c3aed; --highlight: #6025c9; --cool: #0e8fa3; --on-accent: #ffffff;
   --sticker: #ffffff; --scan: rgba(255, 255, 255, .4); --dot: rgba(0, 0, 0, .08);
   --grain-invert: 0; --grain-opacity: .1;
 }
@@ -12,7 +12,7 @@ body {
     color-scheme: dark;
     --bg: #09090b; --surface: #101013; --ink: #ececf1; --body: #cfcfd6;
     --muted: #8b8b95; --dim: #3d3d47; --line: #24242b;
-    --accent: #ff5b2e; --highlight: #ff7a52; --cool: #7b93ff; --on-accent: #0a0a0a;
+    --accent: #9b5cff; --highlight: #b78aff; --cool: #5cd6e6; --on-accent: #0a0a0a;
     --sticker: #ececf1; --scan: rgba(0, 0, 0, .42); --dot: rgba(255, 255, 255, .06);
     --grain-invert: 1; --grain-opacity: .12;
   }
@@ -21,7 +21,7 @@ body.dark-mode {
   color-scheme: dark;
   --bg: #09090b; --surface: #101013; --ink: #ececf1; --body: #cfcfd6;
   --muted: #8b8b95; --dim: #3d3d47; --line: #24242b;
-  --accent: #ff5b2e; --highlight: #ff7a52; --cool: #7b93ff; --on-accent: #0a0a0a;
+  --accent: #9b5cff; --highlight: #b78aff; --cool: #5cd6e6; --on-accent: #0a0a0a;
   --sticker: #ececf1; --scan: rgba(0, 0, 0, .42); --dot: rgba(255, 255, 255, .06);
   --grain-invert: 1; --grain-opacity: .12;
 }
@@ -69,7 +69,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 button, summary { cursor: pointer; }
 img { max-width: 100%; height: auto; }
 p { margin: 0 0 18px; }
-.label, .eyebrow, .section-label, .nav-num, .nav-label, .row-num, .post-date, .post-tags, .archive-link, .hero-links a, .solar-hero figcaption, .footer-container, .button-wall summary, .tag {
+.label, .eyebrow, .section-label, .nav-num, .nav-label, .row-num, .post-date, .post-tags, .archive-link, .hero-links a, .footer-container, .button-wall summary, .tag {
   font-family: "Geist Mono", ui-monospace, monospace;
   text-transform: uppercase;
   letter-spacing: .14em;
@@ -164,7 +164,6 @@ figcaption { font-size: 13px; color: var(--muted); }
 }
 .solar-hero canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .solar-hero::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 2px, var(--scan) 2px 3px); }
-.solar-hero figcaption { position: relative; z-index: 1; margin-top: 4px; font-size: 10px; text-align: right; color: var(--muted); }
 
 .section-label { display: flex; align-items: center; gap: 16px; margin: 0 0 22px; font-size: 11px; font-weight: 500; color: var(--muted); }
 .section-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
