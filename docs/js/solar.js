@@ -23,14 +23,14 @@
   // the cat, drive belt, and planets share the same pausable clock.
   const CAT_FRAMES = 12;
   const TILE_W = 24, TILE_H = 18;
-  // A cat lying flat like a loaf, drawn directly in palette codes:
-  // o outline, F dithered fur, e eye, w white fur, p nose.
-  const REST_CAT = [".............o......o.", "............oFo....oFo", "............oooooooooo", "............oFFFFFFFFo", ".ooooooooooooFeFFFFeFo", ".oFFFFFFFFFFFFFwppwFFo", "ooFFFFFFFFFFFFFFwwFFFo", "ooFFFFFFFFFFFFFFFFFFFo", "ooFFFFFFFFFFFFFFFFFFFo", ".oFFFFFFFFFFFFFwwwwwwo", ".ooooooooooooooooooooo"];
+  // Frame 10 of the gif is the cat lying flat with its belly on the ground.
+  const REST_FRAME = 10;
+  let restBottom = TILE_H - 1;
   const CAT_FRAME_SECONDS = 0.15;
   const CAT_CYCLE = CAT_FRAMES * CAT_FRAME_SECONDS;
   const cat = new Image();
   const catSprite = document.createElement('canvas');
-  catSprite.width = (CAT_FRAMES + 1) * TILE_W;
+  catSprite.width = CAT_FRAMES * TILE_W;
   catSprite.height = TILE_H;
   const catCtx = catSprite.getContext('2d');
   let catPixels;
@@ -71,14 +71,12 @@
           : edge || shade > threshold(x, y) ? INK : BACKGROUND;
       }
     }
-    const restX = CAT_FRAMES * TILE_W + 1, restY = TILE_H - REST_CAT.length;
-    REST_CAT.forEach((row, ry) => [...row].forEach((c, rx) => {
-      if (c === '.') return;
-      const x = restX + rx, y = restY + ry;
-      catMask[y * catSprite.width + x] = c === 'p' ? ACCENT
-        : c === 'w' ? BACKGROUND
-        : c === 'F' ? (0.7 > threshold(x, y) ? INK : CLEAR) : INK;
-    }));
+    restBottom = 0;
+    for (let y = 0; y < TILE_H; y++) {
+      for (let x = 0; x < TILE_W; x++) {
+        if (catMask[y * catSprite.width + REST_FRAME * TILE_W + x] !== CLEAR) restBottom = y;
+      }
+    }
     tintCat();
     render();
   }
@@ -251,17 +249,20 @@
     ctx.stroke();
 
     const paused = isPaused();
-    const catFrame = paused ? CAT_FRAMES : Math.floor(time / CAT_FRAME_SECONDS) % CAT_FRAMES;
+    const catFrame = paused ? REST_FRAME : Math.floor(time / CAT_FRAME_SECONDS) % CAT_FRAMES;
+    const floorY = y + 9;
+    let catTop = y - TILE_H / 2;
     if (paused) {
       // The resting cat lies on a short floor inside the wheel.
+      catTop = floorY - restBottom - 1;
       ctx.strokeStyle = `rgb(${palette[INK].join(',')})`;
       ctx.beginPath();
-      ctx.moveTo(x - 11, y + 9.5);
-      ctx.lineTo(x + 11, y + 9.5);
+      ctx.moveTo(x - 11, floorY + 0.5);
+      ctx.lineTo(x + 11, floorY + 0.5);
       ctx.stroke();
     }
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(catSprite, catFrame * TILE_W, 0, TILE_W, TILE_H, x - TILE_W / 2, y - TILE_H / 2, TILE_W, TILE_H);
+    ctx.drawImage(catSprite, catFrame * TILE_W, 0, TILE_W, TILE_H, x - TILE_W / 2, catTop, TILE_W, TILE_H);
   }
 
   const probe = document.createElement('canvas');
@@ -339,7 +340,7 @@
   new MutationObserver(refreshTheme).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refreshTheme);
   cat.addEventListener('load', prepareCat);
-  cat.src = new URL('../images/cat-roll-sprite.png?v=pixel-3', document.currentScript.src).href;
+  cat.src = new URL('../images/cat-roll-sprite.png?v=pixel-4', document.currentScript.src).href;
 
   refreshTheme();
   syncMotion();

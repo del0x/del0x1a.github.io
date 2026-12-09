@@ -79,6 +79,7 @@ p { margin: 0 0 18px; }
 .site-mark { display: inline-flex; flex: 0 0 auto; color: var(--ink); text-decoration: none; }
 .site-mark:hover { color: var(--accent); }
 .d-mark { display: block; width: 40px; height: 40px; }
+.d-swash { fill: none; stroke: var(--accent); stroke-linecap: round; }
 .sun-mark { display: inline-flex; padding: 0; background: none; border: 0; line-height: 0; cursor: pointer; }
 .sun-mark canvas { width: 36px; height: 36px; image-rendering: pixelated; }
 .header-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-left: auto; }
