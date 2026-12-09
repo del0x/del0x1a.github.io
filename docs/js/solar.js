@@ -22,12 +22,16 @@
   // The original cat-roll.gif has twelve 150 ms frames. Its sprite strip lets
   // the cat, drive belt, and planets share the same pausable clock.
   const CAT_FRAMES = 12;
+  const TILE_W = 24, TILE_H = 18;
+  // A cat lying flat like a loaf, drawn directly in palette codes:
+  // o outline, F dithered fur, e eye, w white fur, p nose.
+  const REST_CAT = [".............o......o.", "............oFo....oFo", "............oooooooooo", "............oFFFFFFFFo", ".ooooooooooooFeFFFFeFo", ".oFFFFFFFFFFFFFwppwFFo", "ooFFFFFFFFFFFFFFwwFFFo", "ooFFFFFFFFFFFFFFFFFFFo", "ooFFFFFFFFFFFFFFFFFFFo", ".oFFFFFFFFFFFFFwwwwwwo", ".ooooooooooooooooooooo"];
   const CAT_FRAME_SECONDS = 0.15;
   const CAT_CYCLE = CAT_FRAMES * CAT_FRAME_SECONDS;
   const cat = new Image();
   const catSprite = document.createElement('canvas');
-  catSprite.width = (CAT_FRAMES + 1) * 32;
-  catSprite.height = 24;
+  catSprite.width = (CAT_FRAMES + 1) * TILE_W;
+  catSprite.height = TILE_H;
   const catCtx = catSprite.getContext('2d');
   let catPixels;
   let catMask;
@@ -67,6 +71,14 @@
           : edge || shade > threshold(x, y) ? INK : BACKGROUND;
       }
     }
+    const restX = CAT_FRAMES * TILE_W + 1, restY = TILE_H - REST_CAT.length;
+    REST_CAT.forEach((row, ry) => [...row].forEach((c, rx) => {
+      if (c === '.') return;
+      const x = restX + rx, y = restY + ry;
+      catMask[y * catSprite.width + x] = c === 'p' ? ACCENT
+        : c === 'w' ? BACKGROUND
+        : c === 'F' ? (0.7 > threshold(x, y) ? INK : CLEAR) : INK;
+    }));
     tintCat();
     render();
   }
@@ -191,7 +203,7 @@
 
   function drawCatDrive(time) {
     if (!catPixels) return;
-    const x = 180, y = 132, radius = 18;
+    const x = 180, y = 132, radius = 15;
     const angle = -TAU * time / CAT_CYCLE;
 
     ctx.strokeStyle = `rgb(${palette[DIM].join(',')})`;
@@ -238,9 +250,18 @@
     ctx.lineTo(CX + 4 * Math.cos(angle), y + 4 * Math.sin(angle));
     ctx.stroke();
 
-    const catFrame = isPaused() ? CAT_FRAMES : Math.floor(time / CAT_FRAME_SECONDS) % CAT_FRAMES;
+    const paused = isPaused();
+    const catFrame = paused ? CAT_FRAMES : Math.floor(time / CAT_FRAME_SECONDS) % CAT_FRAMES;
+    if (paused) {
+      // The resting cat lies on a short floor inside the wheel.
+      ctx.strokeStyle = `rgb(${palette[INK].join(',')})`;
+      ctx.beginPath();
+      ctx.moveTo(x - 11, y + 9.5);
+      ctx.lineTo(x + 11, y + 9.5);
+      ctx.stroke();
+    }
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(catSprite, catFrame * 32, 0, 32, 24, x - 16, y - 12, 32, 24);
+    ctx.drawImage(catSprite, catFrame * TILE_W, 0, TILE_W, TILE_H, x - TILE_W / 2, y - TILE_H / 2, TILE_W, TILE_H);
   }
 
   const probe = document.createElement('canvas');
@@ -318,7 +339,7 @@
   new MutationObserver(refreshTheme).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refreshTheme);
   cat.addEventListener('load', prepareCat);
-  cat.src = new URL('../images/cat-roll-sprite.png?v=pixel-2', document.currentScript.src).href;
+  cat.src = new URL('../images/cat-roll-sprite.png?v=pixel-3', document.currentScript.src).href;
 
   refreshTheme();
   syncMotion();

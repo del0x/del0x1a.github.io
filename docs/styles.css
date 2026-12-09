@@ -78,8 +78,7 @@ p { margin: 0 0 18px; }
 .header-container { display: flex; align-items: center; gap: 28px; padding-block: 24px; }
 .site-mark { display: inline-flex; flex: 0 0 auto; color: var(--ink); text-decoration: none; }
 .site-mark:hover { color: var(--accent); }
-.pixel-monogram { display: block; width: 40px; height: 40px; shape-rendering: crispEdges; }
-.monogram-dot { fill: var(--accent); }
+.d-mark { display: block; width: 40px; height: 40px; }
 .sun-mark { display: inline-flex; padding: 0; background: none; border: 0; line-height: 0; cursor: pointer; }
 .sun-mark canvas { width: 36px; height: 36px; image-rendering: pixelated; }
 .header-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-left: auto; }
@@ -122,7 +121,7 @@ figcaption { font-size: 13px; color: var(--muted); }
 .hero-links a { font-size: 14px; text-decoration: underline; text-decoration-color: var(--line); }
 .hero-links a:hover { text-decoration-color: var(--accent); }
 .personal-button { display: inline-flex; width: 88px; height: 31px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); text-decoration: none; }
-.personal-button svg { display: block; margin: -1px; shape-rendering: crispEdges; }
+.personal-button svg { display: block; margin: -1px; }
 .personal-button text { fill: currentColor; font: 500 10px "Geist Mono", monospace; letter-spacing: 0; }
 .personal-button:hover { border-color: var(--accent); }
 .label { font-size: 12px; color: var(--muted); }
@@ -135,7 +134,7 @@ figcaption { font-size: 13px; color: var(--muted); }
   pointer-events: none;
 }
 .solar-hero canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-.cat-toggle { position: absolute; z-index: 1; left: 73.64%; top: 73.08%; width: 16.36%; height: 23.08%; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; pointer-events: auto; }
+.cat-toggle { position: absolute; z-index: 1; left: 81.82%; top: 84.62%; width: 13.64%; height: 19.23%; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; pointer-events: auto; transform: translate(-50%, -50%); }
 .cat-toggle:hover { outline: 1px dashed var(--accent); outline-offset: 3px; }
 
 .section-label { margin: 0 0 12px; font: 400 28px/1.3 "Fraunces", Georgia, serif; color: var(--ink); }
@@ -192,7 +191,7 @@ figcaption { font-size: 13px; color: var(--muted); }
   .header-container { gap: 16px; }
   .header-nav { gap: 12px; }
   .header-nav a { font-size: 13px; }
-  .pixel-monogram { width: 32px; height: 32px; }
+  .d-mark { width: 32px; height: 32px; }
   .sun-mark canvas { width: 28px; height: 28px; }
 }
 body.psx-light *, body.psx-dark * { font-family: "VT323", monospace; text-transform: none; letter-spacing: 0; }
