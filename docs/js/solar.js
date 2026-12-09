@@ -238,7 +238,7 @@
     ctx.lineTo(CX + 4 * Math.cos(angle), y + 4 * Math.sin(angle));
     ctx.stroke();
 
-    const catFrame = Math.floor(time / CAT_FRAME_SECONDS) % CAT_FRAMES;
+    const catFrame = isPaused() ? 0 : Math.floor(time / CAT_FRAME_SECONDS) % CAT_FRAMES;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(catSprite, catFrame * 32, 0, 32, 24, x - 16, y - 12, 32, 24);
   }
@@ -286,6 +286,18 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const isPaused = () => reducedMotion.matches || sessionStorage.getItem('motionPaused') === 'true';
+  const catButton = document.querySelector('.cat-toggle');
+  const sunButton = document.querySelector('.sun-mark');
+  function syncMotion() {
+    const paused = isPaused();
+    catButton.setAttribute('aria-pressed', String(paused));
+    catButton.setAttribute('aria-label', paused ? 'Resume galaxy rotation' : 'Pause galaxy rotation');
+    catButton.title = paused ? 'Wake the cat' : 'Let the cat rest';
+    render();
+  }
+  catButton.addEventListener('click', () => sunButton.click());
+  new MutationObserver(syncMotion).observe(sunButton, { attributes: true, attributeFilter: ['aria-pressed'] });
+  reducedMotion.addEventListener('change', syncMotion);
   const FRAME_MS = 1000 / 12;
   let visible = true;
   let last = performance.now();
@@ -309,5 +321,6 @@
   cat.src = new URL('../images/cat-roll-sprite.png?v=pixel-1', document.currentScript.src).href;
 
   refreshTheme();
+  syncMotion();
   requestAnimationFrame(loop);
 })();

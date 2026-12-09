@@ -9,15 +9,18 @@
         <a href="https://delx.cc">Portfolio</a>
         <a href="mailto:you@example.com">Email</a>
         <a href="http://del0x.itch.io/">Itch</a>
-        <a href="https://cloud.umami.is/share/bDAyCOdEZFK7FZsH">Analytics</a>
       </div>
-      <div class="webring">
-        <span class="label">Webring</span>
-        <img src="/images/buttons/working.gif" alt="Webring under construction">
-      </div>
+      <a class="personal-button" href="/" aria-label="Del's corner of the web">
+        <svg viewBox="0 0 88 31" width="88" height="31" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d="M7 6h10v3h3v3h3v7h-3v3h-3v3H7Z M11 10v11h5v-3h3v-5h-3v-3Z"/>
+          <text x="31" y="14">del's</text>
+          <text x="31" y="25">qube.foo</text>
+        </svg>
+      </a>
     </div>
     <figure class="solar-hero">
       <canvas id="solar" width="220" height="156" role="img" aria-label="A tiny rolling cat drives a wheel and belt that power a slowly rotating, dithered solar system"></canvas>
+      <button class="cat-toggle" type="button" aria-label="Pause galaxy rotation" aria-pressed="false" title="Let the cat rest"></button>
     </figure>
   </section>
 
@@ -41,9 +44,18 @@
   <section class="workbench" aria-labelledby="making-title">
     <div class="making-copy">
       <h2 class="section-label" id="making-title">Currently making</h2>
-      <p class="making-title">A little home on the internet.</p>
-      <p>Making this site feel more like me. Less template, more notebook, with room for small experiments along the way.</p>
-      <a href="https://github.com/del0x/del0x1a.github.io">Peek at the source &nearr;</a>
+      <article class="making-project">
+        <h3>Mnemosyne</h3>
+        <p>Git for the mind. An Obsidian integration that tracks how decisions, beliefs, and understanding evolve over time.</p>
+      </article>
+      <article class="making-project">
+        <h3>layer0x</h3>
+        <p>A homelab platform for quick, easy experimentation with databases, networking, servers, and the infrastructure in between.</p>
+      </article>
+      <article class="making-project">
+        <h3>Navet</h3>
+        <p>One central CLI for a minimal data stack on Google Cloud. A single place to work with the stack, without the sprawl.</p>
+      </article>
     </div>
     <figure class="desk-sketch">
       <svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-labelledby="keyboard-title">
@@ -61,5 +73,5 @@
     </figure>
   </section>
 </main>
-<script src="js/solar.js?v=cat-drive-2"></script>
+<script src="js/solar.js?v=cat-pause-1"></script>
 {% endblock %}
