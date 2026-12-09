@@ -2,11 +2,8 @@
 {% block content %}
 <main class="home">
   <section class="hero">
-    <figure class="solar-hero">
-      <canvas id="solar" width="220" height="124" role="img" aria-label="A slowly rotating, dithered solar system"></canvas>
-    </figure>
     <div class="hero-copy">
-      <h1><span class="h-name">Hi, I'm Del.</span> <span class="h-dim">I write about whatever</span> <span class="h-accent">interests me at the moment</span>.</h1>
+      <h1>Hi, I'm Del.</h1>
       <div class="hero-links">
         <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
         <a href="https://delx.cc">Portfolio</a>
@@ -19,6 +16,9 @@
         <img src="/images/buttons/working.gif" alt="Webring under construction">
       </div>
     </div>
+    <figure class="solar-hero">
+      <canvas id="solar" width="220" height="124" role="img" aria-label="A slowly rotating, dithered solar system"></canvas>
+    </figure>
   </section>
 
   <section class="latest">
@@ -26,7 +26,6 @@
     <div class="note-rows">
       {% for entry in recent_notes %}
       <article class="blog-entry">
-        <span class="row-num">{{ '%02d'|format(loop.index) }}</span>
         <p class="post-date">{{ entry.date_str }}</p>
         <h3><a href="/{{ entry.url }}">{{ entry.title.replace("_", " ") }}</a></h3>
         <p class="post-tags">{{ entry.tags | join(" / ") }}</p>
@@ -37,6 +36,29 @@
       {% endfor %}
     </div>
     <p class="archive-link"><a href="/notes/index">All notes &rarr;</a></p>
+  </section>
+
+  <section class="workbench" aria-labelledby="making-title">
+    <div class="making-copy">
+      <h2 class="section-label" id="making-title">Currently making</h2>
+      <p class="making-title">A little home on the internet.</p>
+      <p>Making this site feel more like me. Less template, more notebook, with room for small experiments along the way.</p>
+      <a href="https://github.com/del0x/del0x1a.github.io">Peek at the source &nearr;</a>
+    </div>
+    <figure class="desk-sketch">
+      <svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-labelledby="keyboard-title">
+        <title id="keyboard-title">A loose line drawing of a mechanical keyboard</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M151 45c-8-17 18-16 13-29-3-7-17-2-12-13"/>
+          <path d="m31 47 211 5 15 69-236-5Z"/>
+          <path d="m21 116 5 9 228 5 3-9M34 59l198 5 8 40-213-5Z"/>
+          <path d="m32 72 202 5M29 85l208 5M48 60l-3 40M64 60l-2 40M80 61l-1 40M96 61v40M112 62l1 39M128 62l2 40M144 62l3 40M160 63l4 40M176 63l5 40M192 64l6 40M208 64l7 40"/>
+          <path d="m75 107 110 3M41 107l17 1M201 111l24 1"/>
+        </g>
+        <path class="sketch-key" d="m34 59 14 1-1 12-15 0Z"/>
+      </svg>
+      <figcaption>A small keyboard, a whole rabbit hole.<br><a href="/notes/Unbricking_the_tada68.html">The Tada68 story &rarr;</a></figcaption>
+    </figure>
   </section>
 </main>
 <script src="js/solar.js?v=sun-1"></script>
