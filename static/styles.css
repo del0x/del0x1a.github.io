@@ -78,8 +78,8 @@ p { margin: 0 0 18px; }
 .header-container { display: flex; align-items: center; gap: 28px; padding-block: 24px; }
 .site-mark { display: inline-flex; flex: 0 0 auto; color: var(--ink); text-decoration: none; }
 .site-mark:hover { color: var(--accent); }
-.pixel-monogram { display: block; width: 36px; height: 36px; shape-rendering: crispEdges; }
-.monogram-spark { color: var(--accent); }
+.pixel-monogram { display: block; width: 40px; height: 40px; shape-rendering: crispEdges; }
+.monogram-dot { fill: var(--accent); }
 .sun-mark { display: inline-flex; padding: 0; background: none; border: 0; line-height: 0; cursor: pointer; }
 .sun-mark canvas { width: 36px; height: 36px; image-rendering: pixelated; }
 .header-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-left: auto; }
@@ -115,27 +115,26 @@ figcaption { font-size: 13px; color: var(--muted); }
 
 /* Home */
 .home { display: grid; gap: 32px; margin-top: 8px; }
-.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; padding-block: 16px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: 32px; padding-block: 8px; }
 .hero-copy { min-width: 0; }
 .hero h1 { margin: 0 0 24px; font-size: clamp(48px, 5.5vw, 72px); line-height: 1.1; letter-spacing: -.045em; text-wrap: balance; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 28px; }
 .hero-links a { font-size: 14px; text-decoration: underline; text-decoration-color: var(--line); }
 .hero-links a:hover { text-decoration-color: var(--accent); }
-.personal-button { display: inline-flex; width: 88px; height: 31px; color: var(--accent); outline: 1px solid var(--line); text-decoration: none; }
-.personal-button svg { display: block; shape-rendering: crispEdges; }
-.personal-button text { fill: currentColor; font: 9px "Geist Mono", monospace; }
-.personal-button:hover { outline-color: var(--accent); }
+.personal-button { display: inline-flex; width: 88px; height: 31px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); text-decoration: none; }
+.personal-button svg { display: block; margin: -1px; shape-rendering: crispEdges; }
+.personal-button text { fill: currentColor; font: 500 10px "Geist Mono", monospace; letter-spacing: 0; }
+.personal-button:hover { border-color: var(--accent); }
 .label { font-size: 12px; color: var(--muted); }
 .solar-hero {
   position: relative;
   min-width: 0;
   margin: 0;
-  width: min(100%, 400px);
+  width: 100%;
   justify-self: end;
   pointer-events: none;
 }
 .solar-hero canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-.solar-hero::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 2px, var(--scan) 2px 3px); }
 .cat-toggle { position: absolute; z-index: 1; left: 73.64%; top: 73.08%; width: 16.36%; height: 23.08%; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; pointer-events: auto; }
 .cat-toggle:hover { outline: 1px dashed var(--accent); outline-offset: 3px; }
 
@@ -193,7 +192,7 @@ figcaption { font-size: 13px; color: var(--muted); }
   .header-container { gap: 16px; }
   .header-nav { gap: 12px; }
   .header-nav a { font-size: 13px; }
-  .pixel-monogram { width: 28px; height: 28px; }
+  .pixel-monogram { width: 32px; height: 32px; }
   .sun-mark canvas { width: 28px; height: 28px; }
 }
 body.psx-light *, body.psx-dark * { font-family: "VT323", monospace; text-transform: none; letter-spacing: 0; }
