@@ -26,7 +26,7 @@
   const CAT_CYCLE = CAT_FRAMES * CAT_FRAME_SECONDS;
   const cat = new Image();
   const catSprite = document.createElement('canvas');
-  catSprite.width = CAT_FRAMES * 32;
+  catSprite.width = (CAT_FRAMES + 1) * 32;
   catSprite.height = 24;
   const catCtx = catSprite.getContext('2d');
   let catPixels;
@@ -238,7 +238,7 @@
     ctx.lineTo(CX + 4 * Math.cos(angle), y + 4 * Math.sin(angle));
     ctx.stroke();
 
-    const catFrame = isPaused() ? 0 : Math.floor(time / CAT_FRAME_SECONDS) % CAT_FRAMES;
+    const catFrame = isPaused() ? CAT_FRAMES : Math.floor(time / CAT_FRAME_SECONDS) % CAT_FRAMES;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(catSprite, catFrame * 32, 0, 32, 24, x - 16, y - 12, 32, 24);
   }
@@ -318,7 +318,7 @@
   new MutationObserver(refreshTheme).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refreshTheme);
   cat.addEventListener('load', prepareCat);
-  cat.src = new URL('../images/cat-roll-sprite.png?v=pixel-1', document.currentScript.src).href;
+  cat.src = new URL('../images/cat-roll-sprite.png?v=pixel-2', document.currentScript.src).href;
 
   refreshTheme();
   syncMotion();

@@ -152,16 +152,13 @@ figcaption { font-size: 13px; color: var(--muted); }
 .blog-entry:hover h3 a, .blog-entry:hover .row-arrow { color: var(--accent); }
 .archive-link { margin: 20px 0 0; font-size: 14px; }
 
-.workbench { display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: center; gap: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
-.making-copy { max-width: 430px; }
-.making-copy .section-label { margin-bottom: 16px; font: 500 13px/1.5 "DM Sans", system-ui, sans-serif; color: var(--muted); }
-.making-project + .making-project { margin-top: 24px; }
-.making-project h3 { margin: 0 0 8px; font-size: 26px; letter-spacing: -.02em; }
-.making-project p { margin: 0; color: var(--muted); font-size: 15px; }
-.desk-sketch { margin: 0; color: var(--muted); }
-.desk-sketch svg { display: block; max-width: 100%; height: auto; transform: rotate(-4deg); }
-.sketch-key { fill: var(--accent); }
-.desk-sketch figcaption { margin-top: 12px; font-size: 12px; line-height: 1.8; text-align: center; }
+.workbench { padding-top: 32px; border-top: 1px solid var(--line); }
+.workbench .section-label { margin-bottom: 20px; }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.project-card { padding: 24px; background: var(--surface); border: 1px solid var(--line); transition: border-color .15s; }
+.project-card:hover { border-color: var(--accent); }
+.project-card h3 { margin: 0 0 12px; font-size: 26px; letter-spacing: -.02em; }
+.project-card p { margin: 0; color: var(--muted); font-size: 15px; }
 
 .status-footer { margin-top: 24px; padding: 28px 0 44px; border-top: 1px solid var(--line); }
 .button-wall summary { margin-bottom: 14px; font-size: 12px; color: var(--muted); }
@@ -184,8 +181,7 @@ figcaption { font-size: 13px; color: var(--muted); }
   .hero { grid-template-columns: 1fr; gap: 16px; padding-block: 16px 0; }
   .solar-hero { width: min(100%, 340px); justify-self: center; }
   .home { gap: 24px; }
-  .workbench { grid-template-columns: 1fr; gap: 24px; }
-  .desk-sketch { width: min(100%, 280px); justify-self: center; }
+  .project-grid { grid-template-columns: 1fr; gap: 16px; }
   .blog-entry { grid-template-columns: minmax(0, 1fr) 18px; gap: 6px 16px; }
   .post-date { grid-column: 1; grid-row: 1; }
   .blog-entry h3 { grid-column: 1; grid-row: 2; }
