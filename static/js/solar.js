@@ -1,4 +1,4 @@
-// A slowly rotating, ordered-dithered solar system drawn at low resolution.
+// A dithered solar system driven by a tiny rolling cat.
 (() => {
   const canvas = document.getElementById('solar');
   if (!canvas) return;
@@ -7,17 +7,69 @@
   const W = canvas.width;
   const H = canvas.height;
   const CX = W / 2;
-  const CY = H / 2;
+  const CY = 62;
   const TILT = 0.38;
   const DEPTH = Math.sqrt(1 - TILT * TILT);
   const TAU = Math.PI * 2;
-  const CLEAR = 0, INK = 1, ACCENT = 2, COOL = 3, DIM = 4;
+  const CLEAR = 0, INK = 1, ACCENT = 2, COOL = 3, DIM = 4, BACKGROUND = 5;
 
   const buf = new Uint8Array(W * H);
   const frame = ctx.createImageData(W, H);
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16);
   const threshold = (x, y) => BAYER[((y & 3) << 2) | (x & 3)];
   const clamp01 = v => Math.max(0, Math.min(1, v));
+
+  // The original cat-roll.gif has twelve 150 ms frames. Its sprite strip lets
+  // the cat, drive belt, and planets share the same pausable clock.
+  const CAT_FRAMES = 12;
+  const CAT_FRAME_SECONDS = 0.15;
+  const CAT_CYCLE = CAT_FRAMES * CAT_FRAME_SECONDS;
+  const cat = new Image();
+  const catSprite = document.createElement('canvas');
+  catSprite.width = CAT_FRAMES * 32;
+  catSprite.height = 24;
+  const catCtx = catSprite.getContext('2d');
+  let catPixels;
+  let catMask;
+
+  function tintCat() {
+    if (!catPixels) return;
+    const data = catPixels.data;
+    for (let i = 0; i < catMask.length; i++) {
+      const color = catMask[i];
+      const o = i * 4;
+      data[o + 3] = color === CLEAR ? 0 : 255;
+      if (color === CLEAR) continue;
+      const rgb = palette[color];
+      data[o] = rgb[0];
+      data[o + 1] = rgb[1];
+      data[o + 2] = rgb[2];
+    }
+    catCtx.putImageData(catPixels, 0, 0);
+  }
+
+  function prepareCat() {
+    catCtx.drawImage(cat, 0, 0);
+    catPixels = catCtx.getImageData(0, 0, catSprite.width, catSprite.height);
+    const data = catPixels.data;
+    catMask = new Uint8Array(catSprite.width * catSprite.height);
+    for (let y = 0; y < catSprite.height; y++) {
+      for (let x = 0; x < catSprite.width; x++) {
+        const i = y * catSprite.width + x;
+        const o = i * 4;
+        if (data[o + 3] < 128) continue;
+        const r = data[o], g = data[o + 1], b = data[o + 2];
+        const edge = data[o - 1] < 128 || data[o + 7] < 128
+          || data[o - catSprite.width * 4 + 3] < 128
+          || data[o + catSprite.width * 4 + 3] < 128;
+        const shade = 0.9 - 0.85 * (r + g + b) / 765;
+        catMask[i] = r > g * 1.25 && r > b * 1.1 ? ACCENT
+          : edge || shade > threshold(x, y) ? INK : BACKGROUND;
+      }
+    }
+    tintCat();
+    render();
+  }
 
   function put(x, y, color) {
     x = Math.round(x);
@@ -137,6 +189,60 @@
     PLANETS.filter(p => Math.sin(angleOf(p)) >= 0).forEach(p => drawPlanet(p, t));
   }
 
+  function drawCatDrive(time) {
+    if (!catPixels) return;
+    const x = 180, y = 132, radius = 18;
+    const angle = -TAU * time / CAT_CYCLE;
+
+    ctx.strokeStyle = `rgb(${palette[DIM].join(',')})`;
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.moveTo(CX, CY + 10);
+    ctx.lineTo(CX, y);
+    ctx.moveTo(CX, y - 5);
+    ctx.lineTo(x, y - radius);
+    ctx.moveTo(CX, y + 5);
+    ctx.lineTo(x, y + radius);
+    ctx.stroke();
+
+    // Moving belt teeth make the connection to the sun's axle visible.
+    ctx.strokeStyle = `rgb(${palette[ACCENT].join(',')})`;
+    ctx.setLineDash([2, 6]);
+    ctx.lineDashOffset = -time / CAT_CYCLE * 24;
+    ctx.beginPath();
+    ctx.moveTo(CX, y - 5);
+    ctx.lineTo(x, y - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.lineTo(CX, y + 5);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = `rgb(${palette[INK].join(',')})`;
+    ctx.globalAlpha = 0.08;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, TAU);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = `rgb(${palette[INK].join(',')})`;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, TAU);
+    ctx.moveTo(CX + 5, y);
+    ctx.arc(CX, y, 5, 0, TAU);
+    for (let spoke = 0; spoke < 6; spoke++) {
+      const a = angle + spoke * TAU / 6;
+      ctx.moveTo(x + (radius - 3) * Math.cos(a), y + (radius - 3) * Math.sin(a));
+      ctx.lineTo(x + radius * Math.cos(a), y + radius * Math.sin(a));
+    }
+    ctx.moveTo(CX - 4 * Math.cos(angle), y - 4 * Math.sin(angle));
+    ctx.lineTo(CX + 4 * Math.cos(angle), y + 4 * Math.sin(angle));
+    ctx.stroke();
+
+    const catFrame = Math.floor(time / CAT_FRAME_SECONDS) % CAT_FRAMES;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(catSprite, catFrame * 32, 0, 32, 24, x - 16, y - 12, 32, 24);
+  }
+
   const probe = document.createElement('canvas');
   probe.width = probe.height = 1;
   const probeCtx = probe.getContext('2d', { willReadFrequently: true });
@@ -148,11 +254,12 @@
     return [d[0], d[1], d[2]];
   }
 
-  let palette = [null, [0, 0, 0], [155, 92, 255], [92, 214, 230], [120, 120, 120]];
-  let t = 20;
+  let palette;
+  let t = 0;
 
   function render() {
-    paintScene(t);
+    // Each roll gives the orbit a gentle push without ever reversing it.
+    paintScene(20 + 2 * t - 0.18 * Math.sin(TAU * t / CAT_CYCLE));
     const data = frame.data;
     for (let i = 0; i < buf.length; i++) {
       const color = buf[i];
@@ -168,22 +275,28 @@
       }
     }
     ctx.putImageData(frame, 0, 0);
+    drawCatDrive(t);
   }
 
   function refreshTheme() {
-    palette = [null, readColor('--ink'), readColor('--accent'), readColor('--cool'), readColor('--dim')];
+    palette = [null, readColor('--ink'), readColor('--accent'), readColor('--cool'), readColor('--dim'), readColor('--bg')];
+    tintCat();
     render();
   }
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isPaused = () => reducedMotion || sessionStorage.getItem('motionPaused') === 'true';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isPaused = () => reducedMotion.matches || sessionStorage.getItem('motionPaused') === 'true';
   const FRAME_MS = 1000 / 12;
   let visible = true;
   let last = performance.now();
 
   function loop(now) {
     requestAnimationFrame(loop);
-    if (!visible || isPaused() || now - last < FRAME_MS) return;
+    if (!visible || isPaused()) {
+      last = now;
+      return;
+    }
+    if (now - last < FRAME_MS) return;
     t += Math.min((now - last) / 1000, 0.25);
     last = now;
     render();
@@ -192,6 +305,8 @@
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(canvas);
   new MutationObserver(refreshTheme).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refreshTheme);
+  cat.addEventListener('load', prepareCat);
+  cat.src = new URL('../images/cat-roll-sprite.png?v=pixel-1', document.currentScript.src).href;
 
   refreshTheme();
   requestAnimationFrame(loop);

@@ -15,7 +15,7 @@ Github pages blog with a minimal static site generator.
 4.  Develop locally with aut updates `make dev`
 
 ## [ DESIGNS ]
-The live site uses an open notebook layout with serif headings, plain top navigation, a pixel monogram, a dithered solar system, and personal-web buttons. A small workbench section pairs what is being made with a keyboard sketch and a related note. Earlier designs are kept as branches:
+The live site uses an open notebook layout with serif headings, plain top navigation, a pixel monogram, a cat-powered dithered solar system, and personal-web buttons. The rolling cat, drive belt, and orbits pause together with the sun control and respect reduced-motion preferences. A small workbench section pairs what is being made with a keyboard sketch and a related note. Earlier designs are kept as branches:
 
 | Branch | Design |
 |---|---|
