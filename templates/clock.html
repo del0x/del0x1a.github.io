@@ -6,7 +6,27 @@
 
     <div class="panel clock-panel">
       <img src="images/sad_cat2.jpg" alt="sad cat" class="clock-cat">
-      <div id="timer"></div>
+      <section class="countdown" aria-label="Life countdown">
+        <div class="countdown-beam" aria-hidden="true"></div>
+        <div class="countdown-heading">
+          <span lang="ja">活動限界まで</span>
+          <span>ACTIVE TIME REMAINING</span>
+        </div>
+        <div id="timer" role="timer" aria-live="off">
+          {% for unit in ["days", "hours", "minutes", "seconds"] %}
+          <div class="countdown-unit countdown-{{ unit }}">
+            <svg data-unit="{{ unit }}" viewBox="0 0 128 104" aria-hidden="true"></svg>
+            <span>{{ unit }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="countdown-footer">
+          <span id="clock-status">INTERNAL RESERVE</span>
+          <span class="countdown-hazard" aria-hidden="true"></span>
+          <span>生命 / LIFE</span>
+        </div>
+        <noscript><p>Enable JavaScript to display the countdown.</p></noscript>
+      </section>
     </div>
 
   </article>

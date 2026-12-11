@@ -14,10 +14,10 @@
 <body>
   <header>
     <div class="header-container" id="nav-container">
-      <a class="site-mark" href="/index" aria-label="Del — home">
-  <svg class="d-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
-    <g transform="translate(4 0) skewX(-9)"><path fill="currentColor" fill-rule="evenodd" d="M8.6 7.6 L15.2 6.6 C27.6 4.6 36.4 11.4 36.4 20 C36.4 29 27.8 35.4 15.2 33.4 L8.4 34.4 L8.8 32.8 L11.5 32.3 L11.2 8.9 L8.9 9.1 Z M15.4 9.8 C25.4 8.4 31.2 13.8 31.2 20 C31.2 26.4 25.6 31.6 15.4 30.2 Z"/></g>
-    <path class="d-swash" stroke-width="1.1" d="M7 37.2 C16 39.6 27 39.2 36 35.4"/>
+      <a class="logic-mark" href="/index" aria-label="Del — home" title="⊢ proves">
+  <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+    <path d="M11 7V33M11 20H32" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M28 7H33V12M7 28V33H12" fill="none" stroke="currentColor" stroke-width="1" opacity=".4"/>
   </svg>
 </a>
 <nav class="header-nav" aria-label="Main navigation">
@@ -57,7 +57,42 @@
 
     <div class="panel clock-panel">
       <img src="images/sad_cat2.jpg" alt="sad cat" class="clock-cat">
-      <div id="timer"></div>
+      <section class="countdown" aria-label="Life countdown">
+        <div class="countdown-beam" aria-hidden="true"></div>
+        <div class="countdown-heading">
+          <span lang="ja">活動限界まで</span>
+          <span>ACTIVE TIME REMAINING</span>
+        </div>
+        <div id="timer" role="timer" aria-live="off">
+          
+          <div class="countdown-unit countdown-days">
+            <svg data-unit="days" viewBox="0 0 128 104" aria-hidden="true"></svg>
+            <span>days</span>
+          </div>
+          
+          <div class="countdown-unit countdown-hours">
+            <svg data-unit="hours" viewBox="0 0 128 104" aria-hidden="true"></svg>
+            <span>hours</span>
+          </div>
+          
+          <div class="countdown-unit countdown-minutes">
+            <svg data-unit="minutes" viewBox="0 0 128 104" aria-hidden="true"></svg>
+            <span>minutes</span>
+          </div>
+          
+          <div class="countdown-unit countdown-seconds">
+            <svg data-unit="seconds" viewBox="0 0 128 104" aria-hidden="true"></svg>
+            <span>seconds</span>
+          </div>
+          
+        </div>
+        <div class="countdown-footer">
+          <span id="clock-status">INTERNAL RESERVE</span>
+          <span class="countdown-hazard" aria-hidden="true"></span>
+          <span>生命 / LIFE</span>
+        </div>
+        <noscript><p>Enable JavaScript to display the countdown.</p></noscript>
+      </section>
     </div>
 
   </article>

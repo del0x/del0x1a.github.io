@@ -76,9 +76,9 @@ p { margin: 0 0 18px; }
 
 .header-container, main, .status-footer { width: min(940px, calc(100% - 64px)); margin-inline: auto; }
 .header-container { display: flex; align-items: center; gap: 28px; padding-block: 24px; }
-.site-mark { display: inline-flex; flex: 0 0 auto; color: var(--ink); text-decoration: none; }
-.site-mark:hover { color: var(--accent); }
-.d-mark { display: block; width: 40px; height: 40px; }
+.logic-mark { display: inline-flex; flex: 0 0 40px; color: var(--accent); text-decoration: none; }
+.logic-mark svg { display: block; }
+.logic-mark:hover { color: var(--ink); }
 .d-swash { fill: none; stroke: var(--accent); stroke-linecap: round; }
 .sun-mark { display: inline-flex; padding: 0; background: none; border: 0; line-height: 0; cursor: pointer; }
 .sun-mark canvas { width: 36px; height: 36px; image-rendering: pixelated; }
@@ -171,7 +171,26 @@ figcaption { font-size: 13px; color: var(--muted); }
 #theme-toggle:hover { color: var(--accent); }
 .clock-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .clock-cat { width: 260px; border: 1px solid var(--line); filter: grayscale(1) contrast(1.3); }
-#timer { font: 500 clamp(20px, 4vw, 34px)/1.4 "Geist Mono", monospace; color: var(--accent); overflow-wrap: anywhere; }
+/* Segmented countdown inspired by ff.bio's Evangelion UI; adapted for a lifetime. */
+.countdown { width: 100%; border: 2px solid #ff382e; background: #080405; color: #ff382e; }
+.countdown-beam { height: 10px; background: linear-gradient(90deg, #ff382e, #a51120); }
+.countdown-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; padding: 18px 20px 0; }
+.countdown-heading [lang] { font: 800 24px/1.2 serif; }
+.countdown-heading > span:last-child { font: 600 11px/1.4 "Geist Mono", monospace; letter-spacing: .12em; }
+#timer { display: grid; grid-template-columns: 2.5fr repeat(3, 1fr); gap: 14px; padding: 24px 20px; }
+.countdown-unit { min-width: 0; text-align: center; }
+.countdown-unit svg { display: block; width: 100%; height: auto; overflow: visible; }
+.countdown-unit > span { display: block; margin-top: 10px; font: 500 10px/1.3 "Geist Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.segment-on { fill: #ff382e; }
+.segment-off { fill: #281011; }
+.countdown-footer { display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-top: 1px solid #8e2527; font: 600 10px/1.4 "Geist Mono", monospace; letter-spacing: .06em; }
+.countdown-hazard { flex: 1; height: 14px; background: repeating-linear-gradient(-50deg, #ff382e 0 4px, transparent 4px 9px); }
+.countdown noscript p { padding: 16px 20px; }
+@media (max-width: 540px) {
+  #timer { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 14px; }
+  .countdown-days { grid-column: 1 / -1; width: 100%; max-width: 320px; justify-self: center; }
+  .countdown-footer { flex-wrap: wrap; }
+}
 #reading-progress { position: fixed; top: 0; left: 0; z-index: 99; width: 0; height: 2px; background: var(--accent); }
 
 @media (max-width: 700px) {
